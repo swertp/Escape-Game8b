@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Game: Das Vermächtnis des Chefredakteurs</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #1e293b;
+            padding: 20px;
+            border-bottom: 4px solid #38bdf8;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            margin: 0;
+            font-size: 24pt;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            font-size: 11pt;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+        .timer-box {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #ef4444;
+            background-color: #111827;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+            border: 1px solid #ef4444;
+            font-family: monospace;
+        }
+        .screen {
+            display: none;
+            background-color: #1e293b;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            position: relative;
+            padding-bottom: 60px; /* Platz für Copyright */
+        }
+        .screen.active {
+            display: block;
+        }
+        .btn {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 12pt;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #0369a1;
+        }
+        .btn-success {
+            background-color: #10b981;
+        }
+        .btn-success:hover {
+            background-color: #059669;
+        }
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .card {
+            background-color: #334155;
+            border: 2px solid #475569;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+        .card.solved {
+            border-color: #10b981;
+            background-color: #064e3b;
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #e2e8f0;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 9pt;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .status-locked { background-color: #ef4444; color: white; }
+        .status-solved { background-color: #10b981; color: white; }
+        
+        .puzzle-input {
+            background-color: #0f172a;
+            border: 2px solid #475569;
+            color: white;
+            padding: 10px;
+            font-size: 14pt;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .puzzle-input:focus {
+            border-color: #38bdf8;
+            outline: none;
+        }
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+        .feedback.error { color: #f87171; }
+        .feedback.success { color: #4ade80; }
+        
+        .poem-box {
+            background-color: #0f172a;
+            padding: 20px;
+            border-left: 4px solid #f59e0b;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            margin-bottom: 20px;
+            white-space: pre-line;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .snippet-box {
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border: 1px solid #475569;
+        }
+        
+        select {
+            background-color: #334155;
+            color: white;
+            border: 1px solid #475569;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 11pt;
+            margin-top: 5px;
+            width: 100%;
+        }
+
+        .master-lock-section {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #111827;
+            border: 2px dashed #f59e0b;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .flex-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 10px;
+        }
+        
+        ol, ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 9pt;
+            color: #64748b;
+            border-top: 1px solid #334155;
+            padding-top: 10px;
+        }
+
+        .analog-code-box {
+            font-size: 36pt;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 8px;
+            margin: 20px auto;
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            display: inline-block;
+            border: 3px solid #10b981;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Mission: Sonderausgabe</h1>
+        <div class="subtitle">Das erweiterte Deutsch-Escape-Game für die 8. Klasse</div>
+        <div id="timerDisplay" class="timer-box" style="display: none;">70:00</div>
+    </header>
+
+    <!-- INTRO SCREEN -->
+    <div id="screen-intro" class="screen active">
+        <h2>Der Vorfall in der Redaktion</h2>
+        <p>Guten Tag, Redaktionsteam! Ihr steht vor einer riesigen Herausforderung. Die finale Druckdatei unserer Schülerzeitung für dieses Halbjahr ist fertig. Sie enthält eure besten Arbeiten zu <strong>Stadtgedichten</strong>, der <strong>Schachnovelle</strong> und euren packenden <strong>journalistischen Texten</strong>.</p>
+        <p>Doch euer Chefredakteur, Herr Morgenstern, hat die Datei auf dem Redaktionsrechner in einem stark verschlüsselten Verzeichnis versteckt, da er prüfen möchte, ob ihr euer Handwerkszeug wirklich beherrscht. Er hinterließ eine Nachricht:</p>
+        <div class="poem-box" style="border-left-color: #38bdf8;">
+            "Ein gutes Team zeichnet sich nicht nur durch Fachwissen aus, sondern durch Tiefgang, Textverständnis und logisches Denken. Beweist, dass ihr die Themen des Halbjahres meistert und respektvoll miteinander ans Ziel gelangt. Knackt die vier komplexen Teilschlösser, um den Master-Code zu generieren. Die Druckerei wartet – ihr habt exakt 70 Minuten!"
+        </div>
+        <p><strong>Spielhinweise für die Kleingruppe:</strong><br>
+        - Arbeitet zusammen! Lest die Texte gründlich. Die Aufgaben sind komplex und erfordern echtes Nachdenken.<br>
+        - Teilt euch bei Bedarf auf oder diskutiert die Rätsel gemeinsam.<br>
+        - Achtet auf die genaue Aufgabenstellung und die Reihenfolge des Master-Codes.<br>
+        - Jedes gelöste Rätsel liefert euch ein Element für den finalen Code im Dashboard.<br>
+        - <strong>Das Ziel:</strong> Knackt den Rechner, um an die Zahlenkombination für die reale Schatzkiste im Klassenzimmer zu kommen!</p>
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn" onclick="startGame()">Spiel starten & Zeitzählung aktivieren</button>
+        </div>
+        <div class="copyright">CC By Frank Pradel</div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="screen-dashboard" class="screen">
+        <h2>Redaktions-Dashboard</h2>
+        <p>Wählt eine Station aus, um das jeweilige Rätsel zu lösen. Ihr könnt die Reihenfolge frei wählen. Die Rätsel sind umfangreich – teilt euch die Zeit gut ein!</p>
+        
+        <div class="grid-dashboard">
+            <div id="card-1" class="card" onclick="openPuzzle(1)">
+                <h3>Station 1: Stadtlyrik</h3>
+                <p>Die Formanalyse des Expressionismus.</p>
+                <span id="badge-1" class="status-badge status-locked">Gesperrt</span>
+            </div>
+            <div id="card-2" class="card" onclick="openPuzzle(2)">
+                <h3>Station 2: Schachnovelle</h3>
+                <p>Die psychologische Profilierung.</p>
+                <span id="badge-2" class="status-badge status-locked">Gesperrt</span>
+            </div>
+            <div id="card-3" class="card" onclick="openPuzzle(3)">
+                <h3>Station 3: Journalismus</h3>
+                <p>Das große Ressort-Chaos.</p>
+                <span id="badge-3" class="status-badge status-locked">Gesperrt</span>
+            </div>
+            <div id="card-4" class="card" onclick="openPuzzle(4)">
+                <h3>Station 4: Werte & Umgang</h3>
+                <p>Der Leitfaden zur Konfliktlösung.</p>
+                <span id="badge-4" class="status-badge status-locked">Gesperrt</span>
+            </div>
+        </div>
+
+        <div class="master-lock-section">
+            <h3>Master-Safe der Schülerzeitung</h3>
+            <p>Tragt hier die vier Lösungsbausteine ein, um das Spiel erfolgreich zu beenden!</p>
+            <input type="text" id="masterInput" class="puzzle-input" placeholder="CODE1-CODE2-CODE3-CODE4">
+            <br>
+            <button class="btn btn-success" onclick="checkMasterCode()">Safe öffnen</button>
+            <div id="masterFeedback" class="feedback"></div>
+        </div>
+        <div class="copyright">CC By Frank Pradel</div>
+    </div>
+
+    <!-- PUZZLE 1: STADTLYRIK -->
+    <div id="screen-puzzle-1" class="screen">
+        <h2>Station 1: Die Formanalyse (Stadtlyrik)</h2>
+        <p>Herr Morgenstern hat einen Ausschnitt aus Georg Heyms expressionistischem Gedicht "Die Stadt" (1911) hinterlegt. Um den ersten Code zu erhalten, müsst ihr eine genaue Form- und Sprachanalyse durchführen. Lest aufmerksam:</p>
+        
+        <div class="poem-box">
+            Sehr weit ist diese Nacht. Und Wolkenschein
+            Zerreißet vor des Mondes Untergang.
+            Und tausend Fenster stehn die Nacht entlang
+            Und blinzeln mit den Lidern, rot und klein.
+
+            Wie Aderwerk gehn Straßen durch die Stadt,
+            Unzählig Menschen schwemmen aus und ein.
+            Und ewig stumpfer Sinn von Sein und Nichtsein
+            Wirkt in sich drinnen, dumpf und blind und matt.
+        </div>
+
+        <p>Löst die folgenden vier Teilaufgaben. Jeder Lösungsbuchstabe bildet eine Stelle im 4-stelligen Code.</p>
+        
+        <div class="snippet-box">
+            <strong>1. Das Metrum:</strong> Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ("Sehr WEIT ist DIEse NACHT. Und WOLkenSCHEIN")
+            <select id="p1-q1">
+                <option value="">-- Bitte wählen --</option>
+                <option value="T">Trochäus (betont - unbetont)</option>
+                <option value="J">Jambus (unbetont - betont)</option>
+                <option value="D">Daktylus (betont - unbetont - unbetont)</option>
+            </select>
+        </div>
+
+        <div class="snippet-box">
+            <strong>2. Rhetorische Figur A:</strong> Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ("...Fenster... blinzeln mit den Lidern")?
+            <select id="p1-q2">
+                <option value="">-- Bitte wählen --</option>
+                <option value="P">Personifikation</option>
+                <option value="H">Hyperbel</option>
+                <option value="N">Neologismus</option>
+            </select>
+        </div>
+
+        <div class="snippet-box">
+            <strong>3. Rhetorische Figur B:</strong> Welches sprachliche Mittel eröffnet Strophe 2 ("Wie Aderwerk...")?
+            <select id="p1-q3">
+                <option value="">-- Bitte wählen --</option>
+                <option value="M">Metapher</option>
+                <option value="V">Vergleich</option>
+                <option value="S">Symbol</option>
+            </select>
+        </div>
+
+        <div class="snippet-box">
+            <strong>4. Das Reimschema:</strong> Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)
+            <select id="p1-q4">
+                <option value="">-- Bitte wählen --</option>
+                <option value="K">Kreuzreim (abab)</option>
+                <option value="P">Paarreim (aabb)</option>
+                <option value="U">Umarmender Reim (abba)</option>
+            </select>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <p>Tragt die 4 Buchstaben in der Reihenfolge der Fragen ein:</p>
+            <input type="text" id="input-p1" class="puzzle-input" placeholder="4 Buchstaben (z.B. ABCD)">
+            <br>
+            <button class="btn" onclick="checkPuzzle1()">Code prüfen</button>
+            <div id="feedback-p1" class="feedback"></div>
+        </div>
+
+        <div class="flex-buttons">
+            <button class="btn" style="background-color: #64748b;" onclick="backToDashboard()">Zurück zum Dashboard</button>
+        </div>
+        <div class="copyright">CC By Frank Pradel</div>
+    </div>
+
+    <!-- PUZZLE 2: SCHACHNOVELLE -->
+    <div id="screen-puzzle-2" class="screen">
+        <h2>Station 2: Die psychologische Profilierung (Schachnovelle)</h2>
+        <p>In Stefan Zweigs <em>Schachnovelle</em> prallen extrem unterschiedliche Charaktere und Psychen aufeinander. Ordnet die folgenden Beschreibungen und Fakten den korrekten Figuren oder Begriffen zu, um das Lösungswort zu erhalten.</p>
+        
+        <div class="snippet-box">
+            <strong>1. Charakter:</strong> Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren, und viel Geld bietet, um gegen den Weltmeister zu spielen.
+            <select id="p2-q1">
+                <option value="">-- Wer ist das? --</option>
+                <option value="B">Dr. B.</option>
+                <option value="C">Mirko Czentovic</option>
+                <option value="E">Der Ich-Erzähler</option>
+                <option value="M">McConnor</option>
+            </select>
+        </div>
+
+        <div class="snippet-box">
+            <strong>2. Charakter:</strong> Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang dem Pfarrer stumm zuschah.
+            <select id="p2-q2">
+                <option value="">-- Wer ist das? --</option>
+                <option value="C">Mirko Czentovic</option>
+                <option value="B">Dr. B.</option>
+                <option value="E">Der Ich-Erzähler</option>
+                <option value="P">Der Pfarrer</option>
+            </select>
+        </div>
+
+        <div class="snippet-box">
+            <strong>3. Charakter:</strong> Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete, weswegen er in Isolationshaft der Gestapo kam.
+            <select id="p2-q3">
+                <option value="">-- Wer ist das? --</option>
+                <option value="E">Der Ich-Erzähler</option>
+                <option value="C">Mirko Czentovic</option>
+                <option value="B">Dr. B.</option>
+                <option value="M">McConnor</option>
+            </select>
+        </div>
+
+        <div class="snippet-box">
+            <strong>4. Charakter:</strong> Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Passagierschiff beobachtet.
+            <select id="p2-q4">
+                <option value="">-- Wer ist das? --</option>
+                <option value="E">Der Ich-Erzähler</option>
+                <option value="M">McConnor</option>
+                <option value="B">Dr. B.</option>
+                <option value="C">Mirko Czentovic</option>
+            </select>
+        </div>
+
+        <div class="snippet-box">
+            <strong>5. Psychologie:</strong> Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert, um Czentovics absolute, einseitige Fokussierung auf *nur* das Schachspiel (und später Dr. B.s Wahn in der Isolation) zu beschreiben?
+            <select id="p2-q5">
+                <option value="">-- Welcher Begriff? --</option>
+                <option value="S">Schizophrenie</option>
+                <option value="M">Monomanie</option>
+                <option value="K">Klaustrophobie</option>
+                <option value="D">Depression</option>
+            </select>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <p>Fügt die fünf korrekten Lösungsbuchstaben der Reihe nach zusammen:</p>
+            <input type="text" id="input-p2" class="puzzle-input" placeholder="5-stelliges Wort (z.B. ABCDE)">
+            <br>
+            <button class="btn" onclick="checkPuzzle2()">Code prüfen</button>
+            <div id="feedback-p2" class="feedback"></div>
+        </div>
+
+        <div class="flex-buttons">
+            <button class="btn" style="background-color: #64748b;" onclick="backToDashboard()">Zurück zum Dashboard</button>
+        </div>
+        <div class="copyright">CC By Frank Pradel</div>
+    </div>
+
+    <!-- PUZZLE 3: JOURNALISMUS -->
+    <div id="screen-puzzle-3" class="screen">
+        <h2>Station 3: Das große Ressort-Chaos</h2>
+        <p>Der Praktikant hat sechs völlig unterschiedliche Texte durcheinandergebracht. Ein echter Redakteur erkennt die Textsorten an ihren Merkmalen. Ordnet den 6 Ausschnitten die exakt passende journalistische Textform zu. Die Ziffernfolge ergibt euren dritten Code.</p>
+        
+        <p><strong>Mögliche Textformen:</strong><br>
+        1 = Nachricht | 2 = Bericht | 3 = Reportage | 4 = Kommentar | 5 = Glosse | 6 = Interview</p>
+
+        <div class="grid-dashboard" style="grid-template-columns: 1fr; gap: 15px;">
+            <div class="snippet-box">
+                <strong>Text A:</strong> "Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten."<br>
+                <select id="p3-a"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+            </div>
+            
+            <div class="snippet-box">
+                <strong>Text B:</strong> "Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. 'So etwas habe ich noch nie erlebt', keucht er. Ein Blick hinter die Kulissen der Waldbrandbekämpfung."<br>
+                <select id="p3-b"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+            </div>
+
+            <div class="snippet-box">
+                <strong>Text C:</strong> "Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Diese ewigen Ausreden sind ein Schlag ins Gesicht für alle engagierten Jugendlichen. Hier muss der Bürgermeister endlich Farbe bekennen!"<br>
+                <select id="p3-c"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+            </div>
+
+            <div class="snippet-box">
+                <strong>Text D:</strong> "Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Die Wahrscheinlichkeit gleicht einem Lottogewinn. Ein alltägliches Drama in drei Akten, bei dem der Mensch stets gegen die Technik verliert."<br>
+                <select id="p3-d"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+            </div>
+
+            <div class="snippet-box">
+                <strong>Text E:</strong> "Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war, um den Klimaschutz voranzutreiben."<br>
+                <select id="p3-e"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+            </div>
+
+            <div class="snippet-box">
+                <strong>Text F:</strong> "Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister auf einer Pressekonferenz. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Feuerwehr traf wenige Minuten später ein und konnte ein Übergreifen der Flammen verhindern. Die Brandursache wird derzeit noch ermittelt."<br>
+                <select id="p3-f"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <input type="text" id="input-p3" class="puzzle-input" placeholder="6-stellige Zahlenfolge">
+            <br>
+            <button class="btn" onclick="checkPuzzle3()">Code prüfen</button>
+            <div id="feedback-p3" class="feedback"></div>
+        </div>
+
+        <div class="flex-buttons">
+            <button class="btn" style="background-color: #64748b;" onclick="backToDashboard()">Zurück zum Dashboard</button>
+        </div>
+        <div class="copyright">CC By Frank Pradel</div>
+    </div>
+
+    <!-- PUZZLE 4: WERTE & UMGANG -->
+    <div id="screen-puzzle-4" class="screen">
+        <h2>Station 4: Der Leitfaden zur Konfliktlösung</h2>
+        <p>In der Redaktion gab es Streit über die Arbeitsaufteilung. Als Journalist und Teammitglied ist es essenziell, fair und konstruktiv zu kommunizieren. Ein bekanntes Modell dafür ist die <strong>Gewaltfreie Kommunikation (nach Marshall Rosenberg)</strong>, die aus vier Stufen besteht:</p>
+        
+        <p><em>Stufe 1: Beobachtung (Was sehe ich neutral?)<br>
+        Stufe 2: Gefühl (Wie geht es mir damit?)<br>
+        Stufe 3: Bedürfnis (Was brauche ich?)<br>
+        Stufe 4: Bitte (Was wünsche ich mir konkret für die Zukunft?)</em></p>
+
+        <p>Jemand hat die vier Sätze einer Konfliktnachricht vertauscht. Bringt die folgenden Sätze (A, B, C, D) in die richtige Reihenfolge (Stufe 1 bis 4):</p>
+        
+        <div class="snippet-box">
+            <ul>
+                <li><strong>Satz A:</strong> "Ich fühle mich dabei übergangen und ärgere mich ziemlich."</li>
+                <li><strong>Satz B:</strong> "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen."</li>
+                <li><strong>Satz C:</strong> "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?"</li>
+                <li><strong>Satz D:</strong> "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen."</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <p>Tragt die 4 Buchstaben in der richtigen zeitlichen Reihenfolge (Beobachtung -> Gefühl -> Bedürfnis -> Bitte) ein:</p>
+            <input type="text" id="input-p4" class="puzzle-input" placeholder="4 Buchstaben (z.B. ABCD)">
+            <br>
+            <button class="btn" onclick="checkPuzzle4()">Code prüfen</button>
+            <div id="feedback-p4" class="feedback"></div>
+        </div>
+
+        <div class="flex-buttons">
+            <button class="btn" style="background-color: #64748b;" onclick="backToDashboard()">Zurück zum Dashboard</button>
+        </div>
+        <div class="copyright">CC By Frank Pradel</div>
+    </div>
+
+    <!-- WIN SCREEN -->
+    <div id="screen-win" class="screen">
+        <h2 style="color: #10b981; text-align: center;">🎉 Glückwunsch! Safe erfolgreich geöffnet! 🎉</h2>
+        <p>Ihr habt es geschafft! Mit exzellentem Fachwissen, scharfem Verstand und vorbildlicher Teamarbeit habt ihr alle digitalen Hürden überwunden. Herr Morgensterns Verschlüsselung wurde vollständig geknackt.</p>
+        
+        <!-- NEUER ANALOGER CODEBEREICH -->
+        <div class="master-lock-section" style="border: 3px solid #10b981; background-color: #064e3b; margin: 25px 0;">
+            <h3 style="color: #4ade80; margin-top: 0; text-transform: uppercase;">🔒 Der reale Schatz wartet! 🔒</h3>
+            <p>Euer digitaler Erfolg schaltet jetzt das analoge Schloss im Klassenzimmer frei. Begebt euch gemeinsam zur realen Schatzkiste und stellt folgende **vierstellige Zahlenkombination** ein:</p>
+            
+            <div class="analog-code-box">8413</div>
+            
+            <p style="font-size: 10pt; color: #94a3b8; margin-bottom: 0;">(Hinweis an die Gruppe: Dreht die Zahlenräder des Vorhängeschlosses exakt auf diese Ziffern, um den Schatz zu bergen!)</p>
+        </div>
+
+        <div class="poem-box" style="border-left-color: #10b981; text-align: center;">
+            <strong>DIE ZEITUNGSKRISE IST ABGEWENDET!</strong><br>
+            Die finale Druckdatei ist entsperrt und auf dem Weg in die Druckerei.<br>
+            Eure verbleibende Restzeit betrug: <span id="finalTime" style="font-weight: bold; color: #38bdf8;"></span>
+        </div>
+        <p>Meldet euch jetzt bei eurer Lehrkraft und zeigt diesen Bildschirm vor, während ihr eure Beute öffnet!</p>
+        <div style="text-align: center; margin-top: 25px;">
+            <button class="btn btn-success" onclick="location.reload()">Spiel zurücksetzen</button>
+        </div>
+        <div class="copyright">CC By Frank Pradel</div>
+    </div>
+    
+    <!-- LOSE SCREEN -->
+    <div id="screen-lose" class="screen">
+        <h2 style="color: #ef4444; text-align: center;">❌ Die Zeit ist abgelaufen! ❌</h2>
+        <p>Die Druckerei hat die Maschinen abgeschaltet. Die Sonderausgabe konnte nicht rechtzeitig übermittelt werden. Die Rätsel waren schwer, aber lasst den Kopf nicht hängen!</p>
+        <p>Analysiert im Team, bei welchen Aufgaben ihr die meiste Zeit verloren habt, diskutiert die Lösungen und startet einen neuen Versuch.</p>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn" onclick="location.reload()">Erneut versuchen</button>
+        </div>
+        <div class="copyright">CC By Frank Pradel</div>
+    </div>
+</div>
+
+<script>
+    // Game State
+    let timer;
+    let totalSeconds = 70 * 60; // 70 Minuten
+    let solvedPuzzles = { 1: false, 2: false, 3: false, 4: false };
+    
+    // Korrekte Antworten (sehr sorgfältig geprüft)
+    const answers = {
+        p1: "JPVU",   // Jambus, Personifikation, Vergleich, Umarmender Reim
+        p2: "MCBEM",  // McConnor, Czentovic, Dr. B, Erzähler, Monomanie
+        p3: "134562", // Nachricht, Reportage, Kommentar, Glosse, Interview, Bericht
+        p4: "DABC"    // Beobachtung(D), Gefühl(A), Bedürfnis(B), Bitte(C)
+    };
+    
+    // Master-Code Format: JPVU-MCBEM-134562-DABC
+    const masterCode = "JPVU-MCBEM-134562-DABC";
+
+    function startGame() {
+        document.getElementById('screen-intro').classList.remove('active');
+        document.getElementById('screen-dashboard').classList.add('active');
+        document.getElementById('timerDisplay').style.display = 'inline-block';
+        
+        startTimer();
+    }
+
+    function startTimer() {
+        timer = setInterval(function() {
+            if (totalSeconds <= 0) {
+                clearInterval(timer);
+                showScreen('screen-lose');
+            } else {
+                totalSeconds--;
+                let mins = Math.floor(totalSeconds / 60);
+                let secs = totalSeconds % 60;
+                document.getElementById('timerDisplay').innerText = 
+                    (mins < 10 ? "0" + mins : mins) + ":" + (secs < 10 ? "0" + secs : secs);
+            }
+        }, 1000);
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function openPuzzle(num) {
+        showScreen('screen-puzzle-' + num);
+    }
+
+    function backToDashboard() {
+        showScreen('screen-dashboard');
+    }
+
+    // Rätselüberprüfungen
+    function checkPuzzle1() {
+        let val = document.getElementById('input-p1').value.trim().toUpperCase();
+        let fb = document.getElementById('feedback-p1');
+        if (val === answers.p1) {
+            fb.className = "feedback success";
+            fb.innerText = "Korrekt analysiert! Der erste Baustein lautet: " + answers.p1;
+            markSolved(1);
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Falscher Code. Prüft Metrum, rhetorische Figuren und Reimschema noch einmal sehr genau.";
+        }
+    }
+
+    function checkPuzzle2() {
+        let val = document.getElementById('input-p2').value.trim().toUpperCase();
+        let fb = document.getElementById('feedback-p2');
+        if (val === answers.p2) {
+            fb.className = "feedback success";
+            fb.innerText = "Hervorragend! Der zweite Baustein lautet: " + answers.p2;
+            markSolved(2);
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Falsch. Lest euch die Charakterbeschreibungen nochmal im Detail durch. Verwechselt nicht den Erzähler mit den Hauptfiguren!";
+        }
+    }
+
+    function checkPuzzle3() {
+        let val = document.getElementById('input-p3').value.trim();
+        let fb = document.getElementById('feedback-p3');
+        if (val === answers.p3) {
+            fb.className = "feedback success";
+            fb.innerText = "Stark! Alle Textformen richtig zugeordnet. Dritter Baustein: " + answers.p3;
+            markSolved(3);
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Leider falsch. Achtet auf die feinen Unterschiede zwischen Nachricht (nur Fakten), Bericht (chronologisch mit Hintergrund) und Reportage (szenisch).";
+        }
+    }
+
+    function checkPuzzle4() {
+        let val = document.getElementById('input-p4').value.trim().toUpperCase();
+        let fb = document.getElementById('feedback-p4');
+        if (val === answers.p4) {
+            fb.className = "feedback success";
+            fb.innerText = "Großartig! Der Konflikt wurde konstruktiv gelöst. Vierter Baustein: " + answers.p4;
+            markSolved(4);
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Nicht ganz. Erinnert euch an die Struktur: 1. Reine Beobachtung, 2. Eigenes Gefühl, 3. Dahinterliegendes Bedürfnis, 4. Konkrete Bitte für die Zukunft.";
+        }
+    }
+
+    function markSolved(num) {
+        solvedPuzzles[num] = true;
+        document.getElementById('badge-' + num).className = "status-badge status-solved";
+        document.getElementById('badge-' + num).innerText = "Gelöst";
+        document.getElementById('card-' + num).classList.add('solved');
+    }
+
+    function checkMasterCode() {
+        let val = document.getElementById('masterInput').value.trim().toUpperCase();
+        let fb = document.getElementById('masterFeedback');
+        
+        if (val === masterCode) {
+            clearInterval(timer);
+            let mins = Math.floor(totalSeconds / 60);
+            let secs = totalSeconds % 60;
+            document.getElementById('finalTime').innerText = mins + " Minuten und " + secs + " Sekunden";
+            showScreen('screen-win');
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Der Master-Code ist inkorrekt. Das Format muss exakt LAUTEN: CODE1-CODE2-CODE3-CODE4 (inklusive der Bindestriche).";
+        }
+    }
+</script>
+
+</body>
+</html>

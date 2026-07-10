@@ -61,7 +61,7 @@
             padding: 30px;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
             position: relative;
-            padding-bottom: 60px; /* Platz für Copyright */
+            padding-bottom: 60px;
         }
         .screen.active {
             display: block;
@@ -217,18 +217,18 @@
         }
 
         .analog-code-box {
-            font-size: 36pt;
+            font-size: 20pt;
             font-weight: bold;
             color: #ffffff;
-            letter-spacing: 8px;
             margin: 20px auto;
             background-color: #0f172a;
-            padding: 15px;
+            padding: 25px;
             border-radius: 8px;
-            display: inline-block;
+            display: block;
             border: 3px solid #10b981;
             box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
-            font-family: monospace;
+            text-align: center;
+            letter-spacing: 1px;
         }
     </style>
 </head>
@@ -237,26 +237,48 @@
 <div class="container">
     <header>
         <h1>Mission: Sonderausgabe</h1>
-        <div class="subtitle">Das erweiterte Deutsch-Escape-Game für die 8. Klasse</div>
+        <div class="subtitle">Das kooperative Deutsch-Escape-Game (Zwei-Schlösser-Edition)</div>
+        <div id="group-display-name" style="color: #f59e0b; font-weight: bold; margin-top: 10px; font-size: 14pt;"></div>
         <div id="timerDisplay" class="timer-box" style="display: none;">70:00</div>
     </header>
 
+    <!-- GROUP SELECT SCREEN -->
+    <div id="screen-group-select" class="screen active">
+        <h2>System-Login</h2>
+        <p>Willkommen in der Redaktion! Um zu garantieren, dass euer Wissen umfassend geprüft wird, hat Herr Morgenstern für jede der 8 Gruppen <strong>individuelle Aufgaben und Codes</strong> generiert. Abschreiben ist also zwecklos!</p>
+        <p>Bitte wählt eure zugewiesene Gruppennummer aus, um das Spiel zu starten:</p>
+        <div style="text-align: center; margin-top: 30px;">
+            <select id="group-dropdown" class="puzzle-input" style="max-width: 300px;">
+                <option value="1">Wir sind Gruppe 1</option>
+                <option value="2">Wir sind Gruppe 2</option>
+                <option value="3">Wir sind Gruppe 3</option>
+                <option value="4">Wir sind Gruppe 4</option>
+                <option value="5">Wir sind Gruppe 5</option>
+                <option value="6">Wir sind Gruppe 6</option>
+                <option value="7">Wir sind Gruppe 7</option>
+                <option value="8">Wir sind Gruppe 8</option>
+            </select>
+            <br><br>
+            <button class="btn btn-success" onclick="confirmGroup()">Gruppe bestätigen & Einweisung lesen</button>
+        </div>
+        <div class="copyright">CC By Frank Pradel</div>
+    </div>
+
     <!-- INTRO SCREEN -->
-    <div id="screen-intro" class="screen active">
+    <div id="screen-intro" class="screen">
         <h2>Der Vorfall in der Redaktion</h2>
         <p>Guten Tag, Redaktionsteam! Ihr steht vor einer riesigen Herausforderung. Die finale Druckdatei unserer Schülerzeitung für dieses Halbjahr ist fertig. Sie enthält eure besten Arbeiten zu <strong>Stadtgedichten</strong>, der <strong>Schachnovelle</strong> und euren packenden <strong>journalistischen Texten</strong>.</p>
-        <p>Doch euer Chefredakteur, Herr Morgenstern, hat die Datei auf dem Redaktionsrechner in einem stark verschlüsselten Verzeichnis versteckt, da er prüfen möchte, ob ihr euer Handwerkszeug wirklich beherrscht. Er hinterließ eine Nachricht:</p>
+        <p>Doch euer Chefredakteur, Herr Morgenstern, hat die Datei auf dem Redaktionsrechner versteckt. Er hinterließ eine Nachricht:</p>
         <div class="poem-box" style="border-left-color: #38bdf8;">
-            "Ein gutes Team zeichnet sich nicht nur durch Fachwissen aus, sondern durch Tiefgang, Textverständnis und logisches Denken. Beweist, dass ihr die Themen des Halbjahres meistert und respektvoll miteinander ans Ziel gelangt. Knackt die vier komplexen Teilschlösser, um den Master-Code zu generieren. Die Druckerei wartet – ihr habt exakt 70 Minuten!"
+            "Ein gutes Team zeichnet sich nicht nur durch Fachwissen aus, sondern durch Zusammenhalt, Fairness und logisches Denken. Beweist, dass ihr die Themen des Halbjahres meistert. Knackt eure vier gruppenspezifischen Teilschlösser, um euren Master-Code zu generieren. 
+            <br><br>Aber Achtung: Keine Gruppe kann das Geheimnis alleine lüften! Die Schatztruhe im Raum ist mit **ZWEI vierstelligen Zahlenschlössern** gesichert. Das bedeutet, es werden exakt 8 Ziffern benötigt. Jede der 8 Gruppen besitzt nach dem Lösen genau EINE Ziffer. Arbeitet zusammen, um die Truhe zu knacken! Die Druckerei wartet – ihr habt exakt 70 Minuten!"
         </div>
-        <p><strong>Spielhinweise für die Kleingruppe:</strong><br>
-        - Arbeitet zusammen! Lest die Texte gründlich. Die Aufgaben sind komplex und erfordern echtes Nachdenken.<br>
-        - Teilt euch bei Bedarf auf oder diskutiert die Rätsel gemeinsam.<br>
-        - Achtet auf die genaue Aufgabenstellung und die Reihenfolge des Master-Codes.<br>
-        - Jedes gelöste Rätsel liefert euch ein Element für den finalen Code im Dashboard.<br>
-        - <strong>Das Ziel:</strong> Knackt den Rechner, um an die Zahlenkombination für die reale Schatzkiste im Klassenzimmer zu kommen!</p>
+        <p><strong>Spielhinweise:</strong><br>
+        - Arbeitet in eurer Kleingruppe zusammen. Lest die Texte gründlich.<br>
+        - Jedes gelöste Rätsel liefert euch ein Element für euren persönlichen Master-Code im Dashboard.<br>
+        - Habt ihr euren Master-Code geknackt, schaltet ihr euren exklusiven Ziffern-Beitrag für die Klasse frei.</p>
         <div style="text-align: center; margin-top: 30px;">
-            <button class="btn" onclick="startGame()">Spiel starten & Zeitzählung aktivieren</button>
+            <button class="btn" onclick="startGame()">Timer starten & Rätsel beginnen</button>
         </div>
         <div class="copyright">CC By Frank Pradel</div>
     </div>
@@ -264,7 +286,7 @@
     <!-- MAIN DASHBOARD -->
     <div id="screen-dashboard" class="screen">
         <h2>Redaktions-Dashboard</h2>
-        <p>Wählt eine Station aus, um das jeweilige Rätsel zu lösen. Ihr könnt die Reihenfolge frei wählen. Die Rätsel sind umfangreich – teilt euch die Zeit gut ein!</p>
+        <p>Wählt eine Station aus, um das jeweilige Rätsel zu lösen. Die Reihenfolge ist beliebig.</p>
         
         <div class="grid-dashboard">
             <div id="card-1" class="card" onclick="openPuzzle(1)">
@@ -290,8 +312,8 @@
         </div>
 
         <div class="master-lock-section">
-            <h3>Master-Safe der Schülerzeitung</h3>
-            <p>Tragt hier die vier Lösungsbausteine ein, um das Spiel erfolgreich zu beenden!</p>
+            <h3>Master-Safe eurer Gruppe</h3>
+            <p>Tragt hier eure vier Lösungsbausteine ein, um das Teil-Geheimnis zu lüften!</p>
             <input type="text" id="masterInput" class="puzzle-input" placeholder="CODE1-CODE2-CODE3-CODE4">
             <br>
             <button class="btn btn-success" onclick="checkMasterCode()">Safe öffnen</button>
@@ -303,7 +325,7 @@
     <!-- PUZZLE 1: STADTLYRIK -->
     <div id="screen-puzzle-1" class="screen">
         <h2>Station 1: Die Formanalyse (Stadtlyrik)</h2>
-        <p>Herr Morgenstern hat einen Ausschnitt aus Georg Heyms expressionistischem Gedicht "Die Stadt" (1911) hinterlegt. Um den ersten Code zu erhalten, müsst ihr eine genaue Form- und Sprachanalyse durchführen. Lest aufmerksam:</p>
+        <p>Herr Morgenstern hat einen Ausschnitt aus Georg Heyms expressionistischem Gedicht "Die Stadt" (1911) hinterlegt. Lest aufmerksam:</p>
         
         <div class="poem-box">
             Sehr weit ist diese Nacht. Und Wolkenschein
@@ -317,51 +339,13 @@
             Wirkt in sich drinnen, dumpf und blind und matt.
         </div>
 
-        <p>Löst die folgenden vier Teilaufgaben. Jeder Lösungsbuchstabe bildet eine Stelle im 4-stelligen Code.</p>
+        <p>Löst die folgenden vier Teilaufgaben. Eure Aufgaben wurden vom System für eure Gruppe spezifisch gemischt.</p>
         
-        <div class="snippet-box">
-            <strong>1. Das Metrum:</strong> Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ("Sehr WEIT ist DIEse NACHT. Und WOLkenSCHEIN")
-            <select id="p1-q1">
-                <option value="">-- Bitte wählen --</option>
-                <option value="T">Trochäus (betont - unbetont)</option>
-                <option value="J">Jambus (unbetont - betont)</option>
-                <option value="D">Daktylus (betont - unbetont - unbetont)</option>
-            </select>
-        </div>
-
-        <div class="snippet-box">
-            <strong>2. Rhetorische Figur A:</strong> Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ("...Fenster... blinzeln mit den Lidern")?
-            <select id="p1-q2">
-                <option value="">-- Bitte wählen --</option>
-                <option value="P">Personifikation</option>
-                <option value="H">Hyperbel</option>
-                <option value="N">Neologismus</option>
-            </select>
-        </div>
-
-        <div class="snippet-box">
-            <strong>3. Rhetorische Figur B:</strong> Welches sprachliche Mittel eröffnet Strophe 2 ("Wie Aderwerk...")?
-            <select id="p1-q3">
-                <option value="">-- Bitte wählen --</option>
-                <option value="M">Metapher</option>
-                <option value="V">Vergleich</option>
-                <option value="S">Symbol</option>
-            </select>
-        </div>
-
-        <div class="snippet-box">
-            <strong>4. Das Reimschema:</strong> Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)
-            <select id="p1-q4">
-                <option value="">-- Bitte wählen --</option>
-                <option value="K">Kreuzreim (abab)</option>
-                <option value="P">Paarreim (aabb)</option>
-                <option value="U">Umarmender Reim (abba)</option>
-            </select>
-        </div>
+        <div id="p1-dynamic-content"></div>
 
         <div style="text-align: center; margin-top: 20px;">
-            <p>Tragt die 4 Buchstaben in der Reihenfolge der Fragen ein:</p>
-            <input type="text" id="input-p1" class="puzzle-input" placeholder="4 Buchstaben (z.B. ABCD)">
+            <p>Tragt die 4 Buchstaben in der exakten Reihenfolge der Fragen ein:</p>
+            <input type="text" id="input-p1" class="puzzle-input" placeholder="4 Buchstaben">
             <br>
             <button class="btn" onclick="checkPuzzle1()">Code prüfen</button>
             <div id="feedback-p1" class="feedback"></div>
@@ -375,67 +359,14 @@
 
     <!-- PUZZLE 2: SCHACHNOVELLE -->
     <div id="screen-puzzle-2" class="screen">
-        <h2>Station 2: Die psychologische Profilierung (Schachnovelle)</h2>
-        <p>In Stefan Zweigs <em>Schachnovelle</em> prallen extrem unterschiedliche Charaktere und Psychen aufeinander. Ordnet die folgenden Beschreibungen und Fakten den korrekten Figuren oder Begriffen zu, um das Lösungswort zu erhalten.</p>
+        <h2>Station 2: Die psychologische Profilierung</h2>
+        <p>In der <em>Schachnovelle</em> prallen extreme Psychen aufeinander. Ordnet die folgenden Beschreibungen den korrekten Figuren oder Begriffen zu.</p>
         
-        <div class="snippet-box">
-            <strong>1. Charakter:</strong> Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren, und viel Geld bietet, um gegen den Weltmeister zu spielen.
-            <select id="p2-q1">
-                <option value="">-- Wer ist das? --</option>
-                <option value="B">Dr. B.</option>
-                <option value="C">Mirko Czentovic</option>
-                <option value="E">Der Ich-Erzähler</option>
-                <option value="M">McConnor</option>
-            </select>
-        </div>
-
-        <div class="snippet-box">
-            <strong>2. Charakter:</strong> Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang dem Pfarrer stumm zuschah.
-            <select id="p2-q2">
-                <option value="">-- Wer ist das? --</option>
-                <option value="C">Mirko Czentovic</option>
-                <option value="B">Dr. B.</option>
-                <option value="E">Der Ich-Erzähler</option>
-                <option value="P">Der Pfarrer</option>
-            </select>
-        </div>
-
-        <div class="snippet-box">
-            <strong>3. Charakter:</strong> Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete, weswegen er in Isolationshaft der Gestapo kam.
-            <select id="p2-q3">
-                <option value="">-- Wer ist das? --</option>
-                <option value="E">Der Ich-Erzähler</option>
-                <option value="C">Mirko Czentovic</option>
-                <option value="B">Dr. B.</option>
-                <option value="M">McConnor</option>
-            </select>
-        </div>
-
-        <div class="snippet-box">
-            <strong>4. Charakter:</strong> Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Passagierschiff beobachtet.
-            <select id="p2-q4">
-                <option value="">-- Wer ist das? --</option>
-                <option value="E">Der Ich-Erzähler</option>
-                <option value="M">McConnor</option>
-                <option value="B">Dr. B.</option>
-                <option value="C">Mirko Czentovic</option>
-            </select>
-        </div>
-
-        <div class="snippet-box">
-            <strong>5. Psychologie:</strong> Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert, um Czentovics absolute, einseitige Fokussierung auf *nur* das Schachspiel (und später Dr. B.s Wahn in der Isolation) zu beschreiben?
-            <select id="p2-q5">
-                <option value="">-- Welcher Begriff? --</option>
-                <option value="S">Schizophrenie</option>
-                <option value="M">Monomanie</option>
-                <option value="K">Klaustrophobie</option>
-                <option value="D">Depression</option>
-            </select>
-        </div>
+        <div id="p2-dynamic-content"></div>
 
         <div style="text-align: center; margin-top: 20px;">
             <p>Fügt die fünf korrekten Lösungsbuchstaben der Reihe nach zusammen:</p>
-            <input type="text" id="input-p2" class="puzzle-input" placeholder="5-stelliges Wort (z.B. ABCDE)">
+            <input type="text" id="input-p2" class="puzzle-input" placeholder="5 Buchstaben">
             <br>
             <button class="btn" onclick="checkPuzzle2()">Code prüfen</button>
             <div id="feedback-p2" class="feedback"></div>
@@ -450,41 +381,10 @@
     <!-- PUZZLE 3: JOURNALISMUS -->
     <div id="screen-puzzle-3" class="screen">
         <h2>Station 3: Das große Ressort-Chaos</h2>
-        <p>Der Praktikant hat sechs völlig unterschiedliche Texte durcheinandergebracht. Ein echter Redakteur erkennt die Textsorten an ihren Merkmalen. Ordnet den 6 Ausschnitten die exakt passende journalistische Textform zu. Die Ziffernfolge ergibt euren dritten Code.</p>
-        
-        <p><strong>Mögliche Textformen:</strong><br>
-        1 = Nachricht | 2 = Bericht | 3 = Reportage | 4 = Kommentar | 5 = Glosse | 6 = Interview</p>
+        <p>Der Praktikant hat sechs völlig unterschiedliche Texte durcheinandergebracht. Ordnet den 6 Ausschnitten die exakt passende journalistische Textform zu. Die Ziffernfolge ergibt euren dritten Code.</p>
+        <p><strong>Ziffern:</strong> 1=Nachricht | 2=Bericht | 3=Reportage | 4=Kommentar | 5=Glosse | 6=Interview</p>
 
-        <div class="grid-dashboard" style="grid-template-columns: 1fr; gap: 15px;">
-            <div class="snippet-box">
-                <strong>Text A:</strong> "Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten."<br>
-                <select id="p3-a"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
-            </div>
-            
-            <div class="snippet-box">
-                <strong>Text B:</strong> "Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. 'So etwas habe ich noch nie erlebt', keucht er. Ein Blick hinter die Kulissen der Waldbrandbekämpfung."<br>
-                <select id="p3-b"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
-            </div>
-
-            <div class="snippet-box">
-                <strong>Text C:</strong> "Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Diese ewigen Ausreden sind ein Schlag ins Gesicht für alle engagierten Jugendlichen. Hier muss der Bürgermeister endlich Farbe bekennen!"<br>
-                <select id="p3-c"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
-            </div>
-
-            <div class="snippet-box">
-                <strong>Text D:</strong> "Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Die Wahrscheinlichkeit gleicht einem Lottogewinn. Ein alltägliches Drama in drei Akten, bei dem der Mensch stets gegen die Technik verliert."<br>
-                <select id="p3-d"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
-            </div>
-
-            <div class="snippet-box">
-                <strong>Text E:</strong> "Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war, um den Klimaschutz voranzutreiben."<br>
-                <select id="p3-e"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
-            </div>
-
-            <div class="snippet-box">
-                <strong>Text F:</strong> "Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister auf einer Pressekonferenz. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Feuerwehr traf wenige Minuten später ein und konnte ein Übergreifen der Flammen verhindern. Die Brandursache wird derzeit noch ermittelt."<br>
-                <select id="p3-f"><option value="">-- Wahl --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
-            </div>
+        <div class="grid-dashboard" style="grid-template-columns: 1fr; gap: 15px;" id="p3-dynamic-content">
         </div>
 
         <div style="text-align: center; margin-top: 20px;">
@@ -503,27 +403,14 @@
     <!-- PUZZLE 4: WERTE & UMGANG -->
     <div id="screen-puzzle-4" class="screen">
         <h2>Station 4: Der Leitfaden zur Konfliktlösung</h2>
-        <p>In der Redaktion gab es Streit über die Arbeitsaufteilung. Als Journalist und Teammitglied ist es essenziell, fair und konstruktiv zu kommunizieren. Ein bekanntes Modell dafür ist die <strong>Gewaltfreie Kommunikation (nach Marshall Rosenberg)</strong>, die aus vier Stufen besteht:</p>
+        <p>Ein bekanntes Modell zur konstruktiven Konfliktlösung ist die <strong>Gewaltfreie Kommunikation</strong> (Beobachtung -> Gefühl -> Bedürfnis -> Bitte).</p>
+        <p>Bringt die folgenden Sätze in die richtige zeitliche Reihenfolge (Stufe 1 bis 4). Welcher Buchstabe ist Stufe 1, welcher Stufe 2 usw.?</p>
         
-        <p><em>Stufe 1: Beobachtung (Was sehe ich neutral?)<br>
-        Stufe 2: Gefühl (Wie geht es mir damit?)<br>
-        Stufe 3: Bedürfnis (Was brauche ich?)<br>
-        Stufe 4: Bitte (Was wünsche ich mir konkret für die Zukunft?)</em></p>
-
-        <p>Jemand hat die vier Sätze einer Konfliktnachricht vertauscht. Bringt die folgenden Sätze (A, B, C, D) in die richtige Reihenfolge (Stufe 1 bis 4):</p>
-        
-        <div class="snippet-box">
-            <ul>
-                <li><strong>Satz A:</strong> "Ich fühle mich dabei übergangen und ärgere mich ziemlich."</li>
-                <li><strong>Satz B:</strong> "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen."</li>
-                <li><strong>Satz C:</strong> "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?"</li>
-                <li><strong>Satz D:</strong> "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen."</li>
-            </ul>
-        </div>
+        <div class="snippet-box" id="p4-dynamic-content"></div>
 
         <div style="text-align: center; margin-top: 20px;">
-            <p>Tragt die 4 Buchstaben in der richtigen zeitlichen Reihenfolge (Beobachtung -> Gefühl -> Bedürfnis -> Bitte) ein:</p>
-            <input type="text" id="input-p4" class="puzzle-input" placeholder="4 Buchstaben (z.B. ABCD)">
+            <p>Tragt die 4 Buchstaben in der richtigen Reihenfolge ein (Beobachtung -> Gefühl -> Bedürfnis -> Bitte):</p>
+            <input type="text" id="input-p4" class="puzzle-input" placeholder="4 Buchstaben">
             <br>
             <button class="btn" onclick="checkPuzzle4()">Code prüfen</button>
             <div id="feedback-p4" class="feedback"></div>
@@ -537,36 +424,26 @@
 
     <!-- WIN SCREEN -->
     <div id="screen-win" class="screen">
-        <h2 style="color: #10b981; text-align: center;">🎉 Glückwunsch! Safe erfolgreich geöffnet! 🎉</h2>
-        <p>Ihr habt es geschafft! Mit exzellentem Fachwissen, scharfem Verstand und vorbildlicher Teamarbeit habt ihr alle digitalen Hürden überwunden. Herr Morgensterns Verschlüsselung wurde vollständig geknackt.</p>
+        <h2 style="color: #10b981; text-align: center;">🎉 Glückwunsch! Gruppen-Safe geöffnet! 🎉</h2>
+        <p>Eure Gruppe hat bewiesen, dass sie die literarischen und journalistischen Hürden meistern kann! Eure Codes waren fehlerfrei.</p>
         
-        <!-- NEUER ANALOGER CODEBEREICH -->
         <div class="master-lock-section" style="border: 3px solid #10b981; background-color: #064e3b; margin: 25px 0;">
-            <h3 style="color: #4ade80; margin-top: 0; text-transform: uppercase;">🔒 Der reale Schatz wartet! 🔒</h3>
-            <p>Euer digitaler Erfolg schaltet jetzt das analoge Schloss im Klassenzimmer frei. Begebt euch gemeinsam zur realen Schatzkiste und stellt folgende **vierstellige Zahlenkombination** ein:</p>
+            <h3 style="color: #4ade80; margin-top: 0; text-transform: uppercase;">🔒 Euer Beitrag für das Klassen-Geheimnis 🔒</h3>
+            <p>Die Schatztruhe ist mit **zwei vierstelligen Schlössern** gesichert (ein linkes und ein rechtes Schloss). Jede Gruppe besitzt genau ein Puzzleteil. Tragt euren Hinweis jetzt in der Klasse vor:</p>
             
-            <div class="analog-code-box">8413</div>
+            <div class="analog-code-box" id="final-clue-display"></div>
             
-            <p style="font-size: 10pt; color: #94a3b8; margin-bottom: 0;">(Hinweis an die Gruppe: Dreht die Zahlenräder des Vorhängeschlosses exakt auf diese Ziffern, um den Schatz zu bergen!)</p>
+            <p style="font-size: 10pt; color: #94a3b8; margin-top: 15px; margin-bottom: 0;">(Hinweis: Wartet, bis alle Gruppen fertig sind, und ordnet die Zahlen gemeinsam den beiden Schlössern zu!)</p>
         </div>
 
-        <div class="poem-box" style="border-left-color: #10b981; text-align: center;">
-            <strong>DIE ZEITUNGSKRISE IST ABGEWENDET!</strong><br>
-            Die finale Druckdatei ist entsperrt und auf dem Weg in die Druckerei.<br>
-            Eure verbleibende Restzeit betrug: <span id="finalTime" style="font-weight: bold; color: #38bdf8;"></span>
-        </div>
-        <p>Meldet euch jetzt bei eurer Lehrkraft und zeigt diesen Bildschirm vor, während ihr eure Beute öffnet!</p>
-        <div style="text-align: center; margin-top: 25px;">
-            <button class="btn btn-success" onclick="location.reload()">Spiel zurücksetzen</button>
-        </div>
+        <p style="text-align: center;">Eure Restzeit: <span id="finalTime" style="font-weight: bold; color: #38bdf8;"></span></p>
         <div class="copyright">CC By Frank Pradel</div>
     </div>
     
     <!-- LOSE SCREEN -->
     <div id="screen-lose" class="screen">
         <h2 style="color: #ef4444; text-align: center;">❌ Die Zeit ist abgelaufen! ❌</h2>
-        <p>Die Druckerei hat die Maschinen abgeschaltet. Die Sonderausgabe konnte nicht rechtzeitig übermittelt werden. Die Rätsel waren schwer, aber lasst den Kopf nicht hängen!</p>
-        <p>Analysiert im Team, bei welchen Aufgaben ihr die meiste Zeit verloren habt, diskutiert die Lösungen und startet einen neuen Versuch.</p>
+        <p>Die Sonderausgabe konnte nicht rechtzeitig übermittelt werden. Analysiert im Team eure Fehler und startet einen neuen Versuch.</p>
         <div style="text-align: center; margin-top: 20px;">
             <button class="btn" onclick="location.reload()">Erneut versuchen</button>
         </div>
@@ -575,27 +452,84 @@
 </div>
 
 <script>
-    // Game State
+    const gameData = {"1": {"p1": {"items": [{"label": "1. Das Metrum:", "q": "Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ('Sehr WEIT ist DIEse NACHT...')", "opts": [["T", "Trochäus (betont - unbetont)"], ["J", "Jambus (unbetont - betont)"], ["D", "Daktylus (betont - unbetont - unbetont)"]], "ans": "J"}, {"label": "2. Rhetorische Figur A:", "q": "Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ('...Fenster... blinzeln mit den Lidern')?", "opts": [["P", "Personifikation"], ["H", "Hyperbel"], ["N", "Neologismus"]], "ans": "P"}, {"label": "3. Rhetorische Figur B:", "q": "Welches sprachliche Mittel eröffnet Strophe 2 ('Wie Aderwerk...')?", "opts": [["M", "Metapher"], ["V", "Vergleich"], ["S", "Symbol"]], "ans": "V"}, {"label": "4. Das Reimschema:", "q": "Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)", "opts": [["K", "Kreuzreim (abab)"], ["P", "Paarreim (aabb)"], ["U", "Umarmender Reim (abba)"]], "ans": "U"}], "code": "JPVU"}, "p2": {"items": [{"label": "Charakter A:", "q": "Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren.", "opts": [["B", "Dr. B."], ["C", "Mirko Czentovic"], ["E", "Der Ich-Erzähler"], ["M", "McConnor"]], "ans": "M"}, {"label": "Charakter B:", "q": "Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang stumm zuschah.", "opts": [["C", "Mirko Czentovic"], ["B", "Dr. B."], ["E", "Der Ich-Erzähler"], ["P", "Der Pfarrer"]], "ans": "C"}, {"label": "Charakter C:", "q": "Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete.", "opts": [["E", "Der Ich-Erzähler"], ["C", "Mirko Czentovic"], ["B", "Dr. B."], ["M", "McConnor"]], "ans": "B"}, {"label": "Charakter D:", "q": "Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Schiff beobachtet.", "opts": [["E", "Der Ich-Erzähler"], ["M", "McConnor"], ["B", "Dr. B."], ["C", "Mirko Czentovic"]], "ans": "E"}, {"label": "Psychologie:", "q": "Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert (absolute, einseitige Fokussierung auf nur eine Sache)?", "opts": [["S", "Schizophrenie"], ["M", "Monomanie"], ["K", "Klaustrophobie"], ["D", "Depression"]], "ans": "M"}], "code": "MCBEM"}, "p3": {"texts": [{"text": "\"Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten.\"", "ans": "1", "type": "Nachricht"}, {"text": "\"Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. Ein Einblick in das harte Leben der Retter.\"", "ans": "3", "type": "Reportage"}, {"text": "\"Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Hier muss endlich gehandelt werden!\"", "ans": "4", "type": "Kommentar"}, {"text": "\"Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Ein alltägliches Drama in drei Akten...\"", "ans": "5", "type": "Glosse"}, {"text": "\"Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war.\"", "ans": "6", "type": "Interview"}, {"text": "\"Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Brandursache wird noch ermittelt.\"", "ans": "2", "type": "Bericht"}], "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]], "code": "134562"}, "p4": {"sentences": [{"text": "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen.", "ans": "Stufe 1"}, {"text": "Ich fühle mich dabei übergangen und ärgere mich ziemlich.", "ans": "Stufe 2"}, {"text": "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen.", "ans": "Stufe 3"}, {"text": "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?", "ans": "Stufe 4"}], "code": "ABCD"}, "master": "JPVU-MCBEM-134562-ABCD", "clue": "Teil 1/8 (LINKES Schloss): Die 1. Stelle lautet: 8"}, "2": {"p1": {"items": [{"label": "2. Rhetorische Figur A:", "q": "Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ('...Fenster... blinzeln mit den Lidern')?", "opts": [["P", "Personifikation"], ["H", "Hyperbel"], ["N", "Neologismus"]], "ans": "P"}, {"label": "3. Rhetorische Figur B:", "q": "Welches sprachliche Mittel eröffnet Strophe 2 ('Wie Aderwerk...')?", "opts": [["M", "Metapher"], ["V", "Vergleich"], ["S", "Symbol"]], "ans": "V"}, {"label": "4. Das Reimschema:", "q": "Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)", "opts": [["K", "Kreuzreim (abab)"], ["P", "Paarreim (aabb)"], ["U", "Umarmender Reim (abba)"]], "ans": "U"}, {"label": "1. Das Metrum:", "q": "Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ('Sehr WEIT ist DIEse NACHT...')", "opts": [["T", "Trochäus (betont - unbetont)"], ["J", "Jambus (unbetont - betont)"], ["D", "Daktylus (betont - unbetont - unbetont)"]], "ans": "J"}], "code": "PVUJ"}, "p2": {"items": [{"label": "Charakter B:", "q": "Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang stumm zuschah.", "opts": [["C", "Mirko Czentovic"], ["B", "Dr. B."], ["E", "Der Ich-Erzähler"], ["P", "Der Pfarrer"]], "ans": "C"}, {"label": "Charakter C:", "q": "Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete.", "opts": [["E", "Der Ich-Erzähler"], ["C", "Mirko Czentovic"], ["B", "Dr. B."], ["M", "McConnor"]], "ans": "B"}, {"label": "Charakter D:", "q": "Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Schiff beobachtet.", "opts": [["E", "Der Ich-Erzähler"], ["M", "McConnor"], ["B", "Dr. B."], ["C", "Mirko Czentovic"]], "ans": "E"}, {"label": "Psychologie:", "q": "Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert (absolute, einseitige Fokussierung auf nur eine Sache)?", "opts": [["S", "Schizophrenie"], ["M", "Monomanie"], ["K", "Klaustrophobie"], ["D", "Depression"]], "ans": "M"}, {"label": "Charakter A:", "q": "Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren.", "opts": [["B", "Dr. B."], ["C", "Mirko Czentovic"], ["E", "Der Ich-Erzähler"], ["M", "McConnor"]], "ans": "M"}], "code": "CBEMM"}, "p3": {"texts": [{"text": "\"Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. Ein Einblick in das harte Leben der Retter.\"", "ans": "3", "type": "Reportage"}, {"text": "\"Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Hier muss endlich gehandelt werden!\"", "ans": "4", "type": "Kommentar"}, {"text": "\"Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Ein alltägliches Drama in drei Akten...\"", "ans": "5", "type": "Glosse"}, {"text": "\"Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war.\"", "ans": "6", "type": "Interview"}, {"text": "\"Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Brandursache wird noch ermittelt.\"", "ans": "2", "type": "Bericht"}, {"text": "\"Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten.\"", "ans": "1", "type": "Nachricht"}], "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]], "code": "345621"}, "p4": {"sentences": [{"text": "Ich fühle mich dabei übergangen und ärgere mich ziemlich.", "ans": "Stufe 2"}, {"text": "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen.", "ans": "Stufe 3"}, {"text": "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?", "ans": "Stufe 4"}, {"text": "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen.", "ans": "Stufe 1"}], "code": "DABC"}, "master": "PVUJ-CBEMM-345621-DABC", "clue": "Teil 2/8 (LINKES Schloss): Die 2. Stelle lautet: 4"}, "3": {"p1": {"items": [{"label": "3. Rhetorische Figur B:", "q": "Welches sprachliche Mittel eröffnet Strophe 2 ('Wie Aderwerk...')?", "opts": [["M", "Metapher"], ["V", "Vergleich"], ["S", "Symbol"]], "ans": "V"}, {"label": "4. Das Reimschema:", "q": "Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)", "opts": [["K", "Kreuzreim (abab)"], ["P", "Paarreim (aabb)"], ["U", "Umarmender Reim (abba)"]], "ans": "U"}, {"label": "1. Das Metrum:", "q": "Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ('Sehr WEIT ist DIEse NACHT...')", "opts": [["T", "Trochäus (betont - unbetont)"], ["J", "Jambus (unbetont - betont)"], ["D", "Daktylus (betont - unbetont - unbetont)"]], "ans": "J"}, {"label": "2. Rhetorische Figur A:", "q": "Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ('...Fenster... blinzeln mit den Lidern')?", "opts": [["P", "Personifikation"], ["H", "Hyperbel"], ["N", "Neologismus"]], "ans": "P"}], "code": "VUJP"}, "p2": {"items": [{"label": "Charakter C:", "q": "Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete.", "opts": [["E", "Der Ich-Erzähler"], ["C", "Mirko Czentovic"], ["B", "Dr. B."], ["M", "McConnor"]], "ans": "B"}, {"label": "Charakter D:", "q": "Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Schiff beobachtet.", "opts": [["E", "Der Ich-Erzähler"], ["M", "McConnor"], ["B", "Dr. B."], ["C", "Mirko Czentovic"]], "ans": "E"}, {"label": "Psychologie:", "q": "Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert (absolute, einseitige Fokussierung auf nur eine Sache)?", "opts": [["S", "Schizophrenie"], ["M", "Monomanie"], ["K", "Klaustrophobie"], ["D", "Depression"]], "ans": "M"}, {"label": "Charakter A:", "q": "Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren.", "opts": [["B", "Dr. B."], ["C", "Mirko Czentovic"], ["E", "Der Ich-Erzähler"], ["M", "McConnor"]], "ans": "M"}, {"label": "Charakter B:", "q": "Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang stumm zuschah.", "opts": [["C", "Mirko Czentovic"], ["B", "Dr. B."], ["E", "Der Ich-Erzähler"], ["P", "Der Pfarrer"]], "ans": "C"}], "code": "BEMMC"}, "p3": {"texts": [{"text": "\"Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Hier muss endlich gehandelt werden!\"", "ans": "4", "type": "Kommentar"}, {"text": "\"Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Ein alltägliches Drama in drei Akten...\"", "ans": "5", "type": "Glosse"}, {"text": "\"Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war.\"", "ans": "6", "type": "Interview"}, {"text": "\"Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Brandursache wird noch ermittelt.\"", "ans": "2", "type": "Bericht"}, {"text": "\"Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten.\"", "ans": "1", "type": "Nachricht"}, {"text": "\"Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. Ein Einblick in das harte Leben der Retter.\"", "ans": "3", "type": "Reportage"}], "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]], "code": "456213"}, "p4": {"sentences": [{"text": "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen.", "ans": "Stufe 3"}, {"text": "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?", "ans": "Stufe 4"}, {"text": "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen.", "ans": "Stufe 1"}, {"text": "Ich fühle mich dabei übergangen und ärgere mich ziemlich.", "ans": "Stufe 2"}], "code": "CDAB"}, "master": "VUJP-BEMMC-456213-CDAB", "clue": "Teil 3/8 (LINKES Schloss): Die 3. Stelle lautet: 1"}, "4": {"p1": {"items": [{"label": "4. Das Reimschema:", "q": "Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)", "opts": [["K", "Kreuzreim (abab)"], ["P", "Paarreim (aabb)"], ["U", "Umarmender Reim (abba)"]], "ans": "U"}, {"label": "1. Das Metrum:", "q": "Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ('Sehr WEIT ist DIEse NACHT...')", "opts": [["T", "Trochäus (betont - unbetont)"], ["J", "Jambus (unbetont - betont)"], ["D", "Daktylus (betont - unbetont - unbetont)"]], "ans": "J"}, {"label": "2. Rhetorische Figur A:", "q": "Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ('...Fenster... blinzeln mit den Lidern')?", "opts": [["P", "Personifikation"], ["H", "Hyperbel"], ["N", "Neologismus"]], "ans": "P"}, {"label": "3. Rhetorische Figur B:", "q": "Welches sprachliche Mittel eröffnet Strophe 2 ('Wie Aderwerk...')?", "opts": [["M", "Metapher"], ["V", "Vergleich"], ["S", "Symbol"]], "ans": "V"}], "code": "UJPV"}, "p2": {"items": [{"label": "Charakter D:", "q": "Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Schiff beobachtet.", "opts": [["E", "Der Ich-Erzähler"], ["M", "McConnor"], ["B", "Dr. B."], ["C", "Mirko Czentovic"]], "ans": "E"}, {"label": "Psychologie:", "q": "Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert (absolute, einseitige Fokussierung auf nur eine Sache)?", "opts": [["S", "Schizophrenie"], ["M", "Monomanie"], ["K", "Klaustrophobie"], ["D", "Depression"]], "ans": "M"}, {"label": "Charakter A:", "q": "Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren.", "opts": [["B", "Dr. B."], ["C", "Mirko Czentovic"], ["E", "Der Ich-Erzähler"], ["M", "McConnor"]], "ans": "M"}, {"label": "Charakter B:", "q": "Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang stumm zuschah.", "opts": [["C", "Mirko Czentovic"], ["B", "Dr. B."], ["E", "Der Ich-Erzähler"], ["P", "Der Pfarrer"]], "ans": "C"}, {"label": "Charakter C:", "q": "Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete.", "opts": [["E", "Der Ich-Erzähler"], ["C", "Mirko Czentovic"], ["B", "Dr. B."], ["M", "McConnor"]], "ans": "B"}], "code": "EMMCB"}, "p3": {"texts": [{"text": "\"Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Ein alltägliches Drama in drei Akten...\"", "ans": "5", "type": "Glosse"}, {"text": "\"Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war.\"", "ans": "6", "type": "Interview"}, {"text": "\"Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Brandursache wird noch ermittelt.\"", "ans": "2", "type": "Bericht"}, {"text": "\"Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten.\"", "ans": "1", "type": "Nachricht"}, {"text": "\"Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. Ein Einblick in das harte Leben der Retter.\"", "ans": "3", "type": "Reportage"}, {"text": "\"Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Hier muss endlich gehandelt werden!\"", "ans": "4", "type": "Kommentar"}], "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]], "code": "562134"}, "p4": {"sentences": [{"text": "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?", "ans": "Stufe 4"}, {"text": "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen.", "ans": "Stufe 1"}, {"text": "Ich fühle mich dabei übergangen und ärgere mich ziemlich.", "ans": "Stufe 2"}, {"text": "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen.", "ans": "Stufe 3"}], "code": "BCDA"}, "master": "UJPV-EMMCB-562134-BCDA", "clue": "Teil 4/8 (LINKES Schloss): Die 4. Stelle lautet: 3"}, "5": {"p1": {"items": [{"label": "1. Das Metrum:", "q": "Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ('Sehr WEIT ist DIEse NACHT...')", "opts": [["T", "Trochäus (betont - unbetont)"], ["J", "Jambus (unbetont - betont)"], ["D", "Daktylus (betont - unbetont - unbetont)"]], "ans": "J"}, {"label": "2. Rhetorische Figur A:", "q": "Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ('...Fenster... blinzeln mit den Lidern')?", "opts": [["P", "Personifikation"], ["H", "Hyperbel"], ["N", "Neologismus"]], "ans": "P"}, {"label": "3. Rhetorische Figur B:", "q": "Welches sprachliche Mittel eröffnet Strophe 2 ('Wie Aderwerk...')?", "opts": [["M", "Metapher"], ["V", "Vergleich"], ["S", "Symbol"]], "ans": "V"}, {"label": "4. Das Reimschema:", "q": "Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)", "opts": [["K", "Kreuzreim (abab)"], ["P", "Paarreim (aabb)"], ["U", "Umarmender Reim (abba)"]], "ans": "U"}], "code": "JPVU"}, "p2": {"items": [{"label": "Psychologie:", "q": "Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert (absolute, einseitige Fokussierung auf nur eine Sache)?", "opts": [["S", "Schizophrenie"], ["M", "Monomanie"], ["K", "Klaustrophobie"], ["D", "Depression"]], "ans": "M"}, {"label": "Charakter A:", "q": "Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren.", "opts": [["B", "Dr. B."], ["C", "Mirko Czentovic"], ["E", "Der Ich-Erzähler"], ["M", "McConnor"]], "ans": "M"}, {"label": "Charakter B:", "q": "Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang stumm zuschah.", "opts": [["C", "Mirko Czentovic"], ["B", "Dr. B."], ["E", "Der Ich-Erzähler"], ["P", "Der Pfarrer"]], "ans": "C"}, {"label": "Charakter C:", "q": "Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete.", "opts": [["E", "Der Ich-Erzähler"], ["C", "Mirko Czentovic"], ["B", "Dr. B."], ["M", "McConnor"]], "ans": "B"}, {"label": "Charakter D:", "q": "Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Schiff beobachtet.", "opts": [["E", "Der Ich-Erzähler"], ["M", "McConnor"], ["B", "Dr. B."], ["C", "Mirko Czentovic"]], "ans": "E"}], "code": "MMCBE"}, "p3": {"texts": [{"text": "\"Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war.\"", "ans": "6", "type": "Interview"}, {"text": "\"Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Brandursache wird noch ermittelt.\"", "ans": "2", "type": "Bericht"}, {"text": "\"Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten.\"", "ans": "1", "type": "Nachricht"}, {"text": "\"Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. Ein Einblick in das harte Leben der Retter.\"", "ans": "3", "type": "Reportage"}, {"text": "\"Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Hier muss endlich gehandelt werden!\"", "ans": "4", "type": "Kommentar"}, {"text": "\"Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Ein alltägliches Drama in drei Akten...\"", "ans": "5", "type": "Glosse"}], "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]], "code": "621345"}, "p4": {"sentences": [{"text": "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen.", "ans": "Stufe 1"}, {"text": "Ich fühle mich dabei übergangen und ärgere mich ziemlich.", "ans": "Stufe 2"}, {"text": "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen.", "ans": "Stufe 3"}, {"text": "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?", "ans": "Stufe 4"}], "code": "ABCD"}, "master": "JPVU-MMCBE-621345-ABCD", "clue": "Teil 5/8 (RECHTES Schloss): Die 1. Stelle lautet: 6"}, "6": {"p1": {"items": [{"label": "2. Rhetorische Figur A:", "q": "Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ('...Fenster... blinzeln mit den Lidern')?", "opts": [["P", "Personifikation"], ["H", "Hyperbel"], ["N", "Neologismus"]], "ans": "P"}, {"label": "3. Rhetorische Figur B:", "q": "Welches sprachliche Mittel eröffnet Strophe 2 ('Wie Aderwerk...')?", "opts": [["M", "Metapher"], ["V", "Vergleich"], ["S", "Symbol"]], "ans": "V"}, {"label": "4. Das Reimschema:", "q": "Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)", "opts": [["K", "Kreuzreim (abab)"], ["P", "Paarreim (aabb)"], ["U", "Umarmender Reim (abba)"]], "ans": "U"}, {"label": "1. Das Metrum:", "q": "Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ('Sehr WEIT ist DIEse NACHT...')", "opts": [["T", "Trochäus (betont - unbetont)"], ["J", "Jambus (unbetont - betont)"], ["D", "Daktylus (betont - unbetont - unbetont)"]], "ans": "J"}], "code": "PVUJ"}, "p2": {"items": [{"label": "Charakter A:", "q": "Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren.", "opts": [["B", "Dr. B."], ["C", "Mirko Czentovic"], ["E", "Der Ich-Erzähler"], ["M", "McConnor"]], "ans": "M"}, {"label": "Charakter B:", "q": "Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang stumm zuschah.", "opts": [["C", "Mirko Czentovic"], ["B", "Dr. B."], ["E", "Der Ich-Erzähler"], ["P", "Der Pfarrer"]], "ans": "C"}, {"label": "Charakter C:", "q": "Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete.", "opts": [["E", "Der Ich-Erzähler"], ["C", "Mirko Czentovic"], ["B", "Dr. B."], ["M", "McConnor"]], "ans": "B"}, {"label": "Charakter D:", "q": "Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Schiff beobachtet.", "opts": [["E", "Der Ich-Erzähler"], ["M", "McConnor"], ["B", "Dr. B."], ["C", "Mirko Czentovic"]], "ans": "E"}, {"label": "Psychologie:", "q": "Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert (absolute, einseitige Fokussierung auf nur eine Sache)?", "opts": [["S", "Schizophrenie"], ["M", "Monomanie"], ["K", "Klaustrophobie"], ["D", "Depression"]], "ans": "M"}], "code": "MCBEM"}, "p3": {"texts": [{"text": "\"Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Brandursache wird noch ermittelt.\"", "ans": "2", "type": "Bericht"}, {"text": "\"Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten.\"", "ans": "1", "type": "Nachricht"}, {"text": "\"Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. Ein Einblick in das harte Leben der Retter.\"", "ans": "3", "type": "Reportage"}, {"text": "\"Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Hier muss endlich gehandelt werden!\"", "ans": "4", "type": "Kommentar"}, {"text": "\"Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Ein alltägliches Drama in drei Akten...\"", "ans": "5", "type": "Glosse"}, {"text": "\"Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war.\"", "ans": "6", "type": "Interview"}], "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]], "code": "213456"}, "p4": {"sentences": [{"text": "Ich fühle mich dabei übergangen und ärgere mich ziemlich.", "ans": "Stufe 2"}, {"text": "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen.", "ans": "Stufe 3"}, {"text": "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?", "ans": "Stufe 4"}, {"text": "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen.", "ans": "Stufe 1"}], "code": "DABC"}, "master": "PVUJ-MCBEM-213456-DABC", "clue": "Teil 6/8 (RECHTES Schloss): Die 2. Stelle lautet: 2"}, "7": {"p1": {"items": [{"label": "3. Rhetorische Figur B:", "q": "Welches sprachliche Mittel eröffnet Strophe 2 ('Wie Aderwerk...')?", "opts": [["M", "Metapher"], ["V", "Vergleich"], ["S", "Symbol"]], "ans": "V"}, {"label": "4. Das Reimschema:", "q": "Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)", "opts": [["K", "Kreuzreim (abab)"], ["P", "Paarreim (aabb)"], ["U", "Umarmender Reim (abba)"]], "ans": "U"}, {"label": "1. Das Metrum:", "q": "Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ('Sehr WEIT ist DIEse NACHT...')", "opts": [["T", "Trochäus (betont - unbetont)"], ["J", "Jambus (unbetont - betont)"], ["D", "Daktylus (betont - unbetont - unbetont)"]], "ans": "J"}, {"label": "2. Rhetorische Figur A:", "q": "Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ('...Fenster... blinzeln mit den Lidern')?", "opts": [["P", "Personifikation"], ["H", "Hyperbel"], ["N", "Neologismus"]], "ans": "P"}], "code": "VUJP"}, "p2": {"items": [{"label": "Charakter B:", "q": "Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang stumm zuschah.", "opts": [["C", "Mirko Czentovic"], ["B", "Dr. B."], ["E", "Der Ich-Erzähler"], ["P", "Der Pfarrer"]], "ans": "C"}, {"label": "Charakter C:", "q": "Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete.", "opts": [["E", "Der Ich-Erzähler"], ["C", "Mirko Czentovic"], ["B", "Dr. B."], ["M", "McConnor"]], "ans": "B"}, {"label": "Charakter D:", "q": "Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Schiff beobachtet.", "opts": [["E", "Der Ich-Erzähler"], ["M", "McConnor"], ["B", "Dr. B."], ["C", "Mirko Czentovic"]], "ans": "E"}, {"label": "Psychologie:", "q": "Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert (absolute, einseitige Fokussierung auf nur eine Sache)?", "opts": [["S", "Schizophrenie"], ["M", "Monomanie"], ["K", "Klaustrophobie"], ["D", "Depression"]], "ans": "M"}, {"label": "Charakter A:", "q": "Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren.", "opts": [["B", "Dr. B."], ["C", "Mirko Czentovic"], ["E", "Der Ich-Erzähler"], ["M", "McConnor"]], "ans": "M"}], "code": "CBEMM"}, "p3": {"texts": [{"text": "\"Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten.\"", "ans": "1", "type": "Nachricht"}, {"text": "\"Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. Ein Einblick in das harte Leben der Retter.\"", "ans": "3", "type": "Reportage"}, {"text": "\"Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Hier muss endlich gehandelt werden!\"", "ans": "4", "type": "Kommentar"}, {"text": "\"Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Ein alltägliches Drama in drei Akten...\"", "ans": "5", "type": "Glosse"}, {"text": "\"Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war.\"", "ans": "6", "type": "Interview"}, {"text": "\"Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Brandursache wird noch ermittelt.\"", "ans": "2", "type": "Bericht"}], "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]], "code": "134562"}, "p4": {"sentences": [{"text": "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen.", "ans": "Stufe 3"}, {"text": "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?", "ans": "Stufe 4"}, {"text": "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen.", "ans": "Stufe 1"}, {"text": "Ich fühle mich dabei übergangen und ärgere mich ziemlich.", "ans": "Stufe 2"}], "code": "CDAB"}, "master": "VUJP-CBEMM-134562-CDAB", "clue": "Teil 7/8 (RECHTES Schloss): Die 3. Stelle lautet: 7"}, "8": {"p1": {"items": [{"label": "4. Das Reimschema:", "q": "Welches Reimschema liegt in der ersten Strophe vor? (schein/Untergang/entlang/klein)", "opts": [["K", "Kreuzreim (abab)"], ["P", "Paarreim (aabb)"], ["U", "Umarmender Reim (abba)"]], "ans": "U"}, {"label": "1. Das Metrum:", "q": "Welches Metrum (Versmaß) bestimmt den Rhythmus in Zeile 1? ('Sehr WEIT ist DIEse NACHT...')", "opts": [["T", "Trochäus (betont - unbetont)"], ["J", "Jambus (unbetont - betont)"], ["D", "Daktylus (betont - unbetont - unbetont)"]], "ans": "J"}, {"label": "2. Rhetorische Figur A:", "q": "Welches sprachliche Bild liegt in Strophe 1, Vers 4 vor ('...Fenster... blinzeln mit den Lidern')?", "opts": [["P", "Personifikation"], ["H", "Hyperbel"], ["N", "Neologismus"]], "ans": "P"}, {"label": "3. Rhetorische Figur B:", "q": "Welches sprachliche Mittel eröffnet Strophe 2 ('Wie Aderwerk...')?", "opts": [["M", "Metapher"], ["V", "Vergleich"], ["S", "Symbol"]], "ans": "V"}], "code": "UJPV"}, "p2": {"items": [{"label": "Charakter C:", "q": "Leitete eine Kanzlei, die Vermögenswerte für den österreichischen Klerus und die kaiserliche Familie verwaltete.", "opts": [["E", "Der Ich-Erzähler"], ["C", "Mirko Czentovic"], ["B", "Dr. B."], ["M", "McConnor"]], "ans": "B"}, {"label": "Charakter D:", "q": "Ein österreichischer Emigrant, der aus Neugier psychologische Phänomene studiert und das Duell auf dem Schiff beobachtet.", "opts": [["E", "Der Ich-Erzähler"], ["M", "McConnor"], ["B", "Dr. B."], ["C", "Mirko Czentovic"]], "ans": "E"}, {"label": "Psychologie:", "q": "Welcher psychologische Fachbegriff wird in der Novelle zentral thematisiert (absolute, einseitige Fokussierung auf nur eine Sache)?", "opts": [["S", "Schizophrenie"], ["M", "Monomanie"], ["K", "Klaustrophobie"], ["D", "Depression"]], "ans": "M"}, {"label": "Charakter A:", "q": "Ein arroganter schottischer Tiefbauingenieur, der es nervlich nicht ertragen kann, bei einer Partie zu verlieren.", "opts": [["B", "Dr. B."], ["C", "Mirko Czentovic"], ["E", "Der Ich-Erzähler"], ["M", "McConnor"]], "ans": "M"}, {"label": "Charakter B:", "q": "Wuchs als ungebildeter, schwerfälliger Waisenjunge auf, der sich das Schachspiel aneignete, indem er jahrelang stumm zuschah.", "opts": [["C", "Mirko Czentovic"], ["B", "Dr. B."], ["E", "Der Ich-Erzähler"], ["P", "Der Pfarrer"]], "ans": "C"}], "code": "BEMMC"}, "p3": {"texts": [{"text": "\"Der Schweiß tropft von der Stirn des Feuerwehrmanns. Seit 14 Stunden kämpft er gegen die Flammen. Ein Einblick in das harte Leben der Retter.\"", "ans": "3", "type": "Reportage"}, {"text": "\"Es ist ein absoluter Skandal, dass die Stadtverwaltung den Bau des Jugendzentrums erneut verschoben hat. Hier muss endlich gehandelt werden!\"", "ans": "4", "type": "Kommentar"}, {"text": "\"Haben Sie schon mal versucht, im Halbdunkeln einen USB-Stick beim ersten Versuch richtig herum einzustecken? Ein alltägliches Drama in drei Akten...\"", "ans": "5", "type": "Glosse"}, {"text": "\"Redaktion: Frau Ministerin, warum haben Sie dem neuen Gesetz zugestimmt?<br>Ministerin: Weil es längst überfällig war.\"", "ans": "6", "type": "Interview"}, {"text": "\"Nach dem Brand im Gewerbegebiet äußerte sich heute der Bürgermeister. Das Feuer war gestern gegen 8 Uhr ausgebrochen. Die Brandursache wird noch ermittelt.\"", "ans": "2", "type": "Bericht"}, {"text": "\"Berlin. Gestern um 8:30 Uhr kam es auf der A100 zu einer Vollsperrung. Grund war ein umgekippter LKW. Es gab keine Verletzten.\"", "ans": "1", "type": "Nachricht"}], "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]], "code": "345621"}, "p4": {"sentences": [{"text": "Könnten wir beim nächsten Mal die Aufgaben gemeinsam im Team aufteilen, bevor jemand anfängt?", "ans": "Stufe 4"}, {"text": "Mir ist aufgefallen, dass du die Plakatgestaltung heute komplett allein übernommen hast, ohne uns nach unserer Meinung zu fragen.", "ans": "Stufe 1"}, {"text": "Ich fühle mich dabei übergangen und ärgere mich ziemlich.", "ans": "Stufe 2"}, {"text": "Mir ist Verlässlichkeit und Zusammenarbeit in unserer Gruppe sehr wichtig, damit alle lernen.", "ans": "Stufe 3"}], "code": "BCDA"}, "master": "UJPV-BEMMC-345621-BCDA", "clue": "Teil 8/8 (RECHTES Schloss): Die 4. Stelle lautet: 5"}};
+    let currentGroup = null;
     let timer;
     let totalSeconds = 70 * 60; // 70 Minuten
     let solvedPuzzles = { 1: false, 2: false, 3: false, 4: false };
-    
-    // Korrekte Antworten (sehr sorgfältig geprüft)
-    const answers = {
-        p1: "JPVU",   // Jambus, Personifikation, Vergleich, Umarmender Reim
-        p2: "MCBEM",  // McConnor, Czentovic, Dr. B, Erzähler, Monomanie
-        p3: "134562", // Nachricht, Reportage, Kommentar, Glosse, Interview, Bericht
-        p4: "DABC"    // Beobachtung(D), Gefühl(A), Bedürfnis(B), Bitte(C)
-    };
-    
-    // Master-Code Format: JPVU-MCBEM-134562-DABC
-    const masterCode = "JPVU-MCBEM-134562-DABC";
+
+    function confirmGroup() {
+        currentGroup = document.getElementById('group-dropdown').value;
+        document.getElementById('screen-group-select').classList.remove('active');
+        document.getElementById('screen-intro').classList.add('active');
+        document.getElementById('group-display-name').innerText = "Angemeldet als: GRUPPE " + currentGroup;
+        
+        renderDynamicContent();
+    }
+
+    function renderDynamicContent() {
+        let data = gameData[currentGroup];
+
+        // Render P1
+        let p1Html = "";
+        data.p1.items.forEach((item, index) => {
+            let optsHtml = '<option value="">-- Bitte wählen --</option>';
+            item.opts.forEach(opt => {
+                optsHtml += `<option value="${opt[0]}">${opt[1]}</option>`;
+            });
+            p1Html += `
+            <div class="snippet-box">
+                <strong>${item.label}</strong> ${item.q}
+                <select id="p1-s${index}">${optsHtml}</select>
+            </div>`;
+        });
+        document.getElementById('p1-dynamic-content').innerHTML = p1Html;
+
+        // Render P2
+        let p2Html = "";
+        data.p2.items.forEach((item, index) => {
+            let optsHtml = '<option value="">-- Bitte wählen --</option>';
+            item.opts.forEach(opt => {
+                optsHtml += `<option value="${opt[0]}">${opt[1]}</option>`;
+            });
+            p2Html += `
+            <div class="snippet-box">
+                <strong>${item.label}</strong> ${item.q}
+                <select id="p2-s${index}">${optsHtml}</select>
+            </div>`;
+        });
+        document.getElementById('p2-dynamic-content').innerHTML = p2Html;
+
+        // Render P3
+        let p3Html = "";
+        const p3Labels = ["A", "B", "C", "D", "E", "F"];
+        data.p3.texts.forEach((item, index) => {
+            let optsHtml = '<option value="">-- Textform --</option>';
+            data.p3.opts.forEach(opt => {
+                optsHtml += `<option value="${opt[0]}">${opt[1]}</option>`;
+            });
+            p3Html += `
+            <div class="snippet-box">
+                <strong>Text ${p3Labels[index]}:</strong> ${item.text}<br>
+                <select id="p3-s${index}" style="margin-top: 10px;">${optsHtml}</select>
+            </div>`;
+        });
+        document.getElementById('p3-dynamic-content').innerHTML = p3Html;
+
+        // Render P4
+        let p4Html = "<ul>";
+        const p4Labels = ["A", "B", "C", "D"];
+        data.p4.sentences.forEach((item, index) => {
+            p4Html += `<li><strong>Satz ${p4Labels[index]}:</strong> "${item.text}"</li>`;
+        });
+        p4Html += "</ul>";
+        document.getElementById('p4-dynamic-content').innerHTML = p4Html;
+    }
 
     function startGame() {
         document.getElementById('screen-intro').classList.remove('active');
         document.getElementById('screen-dashboard').classList.add('active');
         document.getElementById('timerDisplay').style.display = 'inline-block';
-        
         startTimer();
     }
 
@@ -619,64 +553,58 @@
         document.getElementById(screenId).classList.add('active');
     }
 
-    function openPuzzle(num) {
-        showScreen('screen-puzzle-' + num);
-    }
+    function openPuzzle(num) { showScreen('screen-puzzle-' + num); }
+    function backToDashboard() { showScreen('screen-dashboard'); }
 
-    function backToDashboard() {
-        showScreen('screen-dashboard');
-    }
-
-    // Rätselüberprüfungen
     function checkPuzzle1() {
         let val = document.getElementById('input-p1').value.trim().toUpperCase();
         let fb = document.getElementById('feedback-p1');
-        if (val === answers.p1) {
+        if (val === gameData[currentGroup].p1.code) {
             fb.className = "feedback success";
-            fb.innerText = "Korrekt analysiert! Der erste Baustein lautet: " + answers.p1;
+            fb.innerText = "Korrekt! Baustein 1: " + val;
             markSolved(1);
         } else {
             fb.className = "feedback error";
-            fb.innerText = "Falscher Code. Prüft Metrum, rhetorische Figuren und Reimschema noch einmal sehr genau.";
+            fb.innerText = "Falscher Code. Prüft eure Antworten genau.";
         }
     }
 
     function checkPuzzle2() {
         let val = document.getElementById('input-p2').value.trim().toUpperCase();
         let fb = document.getElementById('feedback-p2');
-        if (val === answers.p2) {
+        if (val === gameData[currentGroup].p2.code) {
             fb.className = "feedback success";
-            fb.innerText = "Hervorragend! Der zweite Baustein lautet: " + answers.p2;
+            fb.innerText = "Korrekt! Baustein 2: " + val;
             markSolved(2);
         } else {
             fb.className = "feedback error";
-            fb.innerText = "Falsch. Lest euch die Charakterbeschreibungen nochmal im Detail durch. Verwechselt nicht den Erzähler mit den Hauptfiguren!";
+            fb.innerText = "Falsch. Lest die Charakterbeschreibungen noch einmal im Detail.";
         }
     }
 
     function checkPuzzle3() {
-        let val = document.getElementById('input-p3').value.trim();
+        let val = document.getElementById('input-p3').value.trim().toUpperCase();
         let fb = document.getElementById('feedback-p3');
-        if (val === answers.p3) {
+        if (val === gameData[currentGroup].p3.code) {
             fb.className = "feedback success";
-            fb.innerText = "Stark! Alle Textformen richtig zugeordnet. Dritter Baustein: " + answers.p3;
+            fb.innerText = "Korrekt! Baustein 3: " + val;
             markSolved(3);
         } else {
             fb.className = "feedback error";
-            fb.innerText = "Leider falsch. Achtet auf die feinen Unterschiede zwischen Nachricht (nur Fakten), Bericht (chronologisch mit Hintergrund) und Reportage (szenisch).";
+            fb.innerText = "Leider falsch. Achtet auf die feinen Unterschiede der Textformen.";
         }
     }
 
     function checkPuzzle4() {
         let val = document.getElementById('input-p4').value.trim().toUpperCase();
         let fb = document.getElementById('feedback-p4');
-        if (val === answers.p4) {
+        if (val === gameData[currentGroup].p4.code) {
             fb.className = "feedback success";
-            fb.innerText = "Großartig! Der Konflikt wurde konstruktiv gelöst. Vierter Baustein: " + answers.p4;
+            fb.innerText = "Korrekt! Baustein 4: " + val;
             markSolved(4);
         } else {
             fb.className = "feedback error";
-            fb.innerText = "Nicht ganz. Erinnert euch an die Struktur: 1. Reine Beobachtung, 2. Eigenes Gefühl, 3. Dahinterliegendes Bedürfnis, 4. Konkrete Bitte für die Zukunft.";
+            fb.innerText = "Nicht ganz. Erinnert euch an die Struktur: Beobachtung -> Gefühl -> Bedürfnis -> Bitte.";
         }
     }
 
@@ -691,15 +619,16 @@
         let val = document.getElementById('masterInput').value.trim().toUpperCase();
         let fb = document.getElementById('masterFeedback');
         
-        if (val === masterCode) {
+        if (val === gameData[currentGroup].master) {
             clearInterval(timer);
             let mins = Math.floor(totalSeconds / 60);
             let secs = totalSeconds % 60;
             document.getElementById('finalTime').innerText = mins + " Minuten und " + secs + " Sekunden";
+            document.getElementById('final-clue-display').innerText = gameData[currentGroup].clue;
             showScreen('screen-win');
         } else {
             fb.className = "feedback error";
-            fb.innerText = "Der Master-Code ist inkorrekt. Das Format muss exakt LAUTEN: CODE1-CODE2-CODE3-CODE4 (inklusive der Bindestriche).";
+            fb.innerText = "Der Master-Code ist inkorrekt. Format beachten: CODE1-CODE2-CODE3-CODE4";
         }
     }
 </script>
